@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nguyễn Hữu Dũng (WR-26) | CTF Player & Penetration Tester</title>
+<meta name="description" content="Nguyễn Hữu Dũng (WR / WR-26), sinh viên An toàn thông tin USTH. CTF, pentest web, nghiên cứu lỗ hổng.">
+<meta property="og:title" content="Nguyễn Hữu Dũng (WR-26) | CTF Player & Penetration Tester">
+<meta property="og:description" content="CTF, pentest web, nghiên cứu lỗ hổng.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f1a;--panel:#111a2b;--line:#1f2d45;--text:#d6e2f0;--muted:#7a8ca6;--cyan:#4fd1ff;--amber:#ffb454;--red:#ff6b6b;--ok:#6be4a0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 "IBM Plex Sans",system-ui,sans-serif;
+ background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-position:-1px -1px}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(ellipse at 50% 0,transparent 0,var(--bg) 75%);pointer-events:none}
+main{position:relative;max-width:920px;margin:0 auto;padding:36px 20px 56px}
+.mono,h1,h2,h3,button,.prompt{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace}
+a{color:var(--cyan)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+.win{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.bar{display:flex;align-items:center;gap:7px;padding:10px 14px;border-bottom:1px solid var(--line);font:12.5px "JetBrains Mono",monospace;color:var(--muted)}
+.bar .t{flex:1}
+.dot{width:11px;height:11px;border-radius:50%}
+.body{padding:22px 24px}
+.prompt{color:var(--ok);font-size:14px;margin:0 0 6px}
+.prompt b{color:var(--cyan);font-weight:600}
+h1{font-size:clamp(32px,6.4vw,58px);line-height:1.08;margin:12px 0 8px;font-weight:800;letter-spacing:-.02em}
+.role{color:var(--amber);font:clamp(14px,2.4vw,18px) "JetBrains Mono",monospace;min-height:1.6em}
+.cursor{display:inline-block;width:.6em;height:1.1em;background:var(--amber);vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:62ch;margin:14px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font:13px "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;padding:4px 10px;color:var(--cyan);background:#0c1424}
+.gap{height:26px}
+.mods{margin:6px 0 0;border-top:1px solid var(--line)}
+.mod{display:grid;grid-template-columns:130px 70px 1fr;gap:4px 16px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--text);padding:12px 8px;cursor:pointer;font-size:14px}
+.mod:hover,.mod:focus-visible{background:#0e1626}
+.mod .n{color:var(--cyan);font-weight:600}
+.mod .c{color:var(--muted)}
+.mod .s{color:var(--text);font-family:"IBM Plex Sans",sans-serif;font-size:14.5px}
+.status{font:13.5px/1.9 "JetBrains Mono",monospace;color:var(--muted)}
+.status b{color:var(--ok);font-weight:600}
+dialog{padding:0;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);width:min(94vw,860px);max-height:88vh;overflow:hidden;box-shadow:0 30px 90px rgba(0,0,0,.6)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(5,8,14,.78);backdrop-filter:blur(3px)}
+.x{background:none;border:1px solid var(--line);color:var(--muted);border-radius:5px;width:28px;height:26px;cursor:pointer;font-size:16px;line-height:1}
+.x:hover{color:var(--red);border-color:var(--red)}
+.mbody{padding:20px 24px 26px;overflow:auto}
+.row{display:grid;grid-template-columns:118px 1fr;gap:2px 18px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.when{font:13px "JetBrains Mono",monospace;color:var(--muted);padding-top:2px}
+.row h3{margin:0 0 3px;font-size:15px;color:var(--cyan)}
+.row p{margin:0;color:var(--text);font-size:14.5px;opacity:.88}
+.row ul{margin:6px 0 0;padding-left:18px;font-size:14.5px;opacity:.88}
+.tag{font:12px "JetBrains Mono",monospace;color:var(--bg);background:var(--amber);border-radius:4px;padding:1px 7px;margin-right:8px}
+.tag.hi{background:var(--red)}
+.skill{display:grid;grid-template-columns:140px 1fr;gap:6px 16px;margin:0;font-size:14.5px}
+.skill dt{font:13px "JetBrains Mono",monospace;color:var(--amber)}
+.skill dd{margin:0 0 10px;opacity:.9}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.ct{background:#0c1424;border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer;text-align:left;color:var(--text)}
+.ct:hover,.ct:focus-visible{border-color:var(--cyan)}
+.ct img{width:100%;height:auto;border-radius:4px;display:block;background:#fff;margin-bottom:8px}
+.ct b{display:block;font-size:13px;color:var(--cyan);line-height:1.35}
+.ct span{font-size:12px;color:var(--muted)}
+.view img{width:100%;height:auto;border-radius:6px;background:#fff;display:block}
+.view .meta{margin:14px 0 4px;font-size:14.5px}
+.view .links{display:flex;flex-wrap:wrap;gap:6px 22px;font:14px "JetBrains Mono",monospace}
+.contact a{display:block;font:15px "JetBrains Mono",monospace;margin:6px 0;text-decoration:none}
+.contact a:hover{text-decoration:underline}
+footer{margin-top:40px;color:var(--muted);font:12.5px "JetBrains Mono",monospace;border-top:1px solid var(--line);padding-top:16px}
+@media (max-width:620px){.mod{grid-template-columns:1fr auto}.mod .s{grid-column:1/-1}.row{grid-template-columns:1fr}.skill{grid-template-columns:1fr}.body,.mbody{padding-left:16px;padding-right:16px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cursor{animation:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="win">
+  <div class="bar"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span class="t">wr-26@portfolio: ~</span></div>
+  <div class="body">
+    <p class="prompt"><b>wr-26@portfolio</b>:~$ whoami</p>
+    <h1>Nguyễn Hữu Dũng</h1>
+    <div class="role" aria-live="polite">aka WRVN26 / WRET26 / <span id="typed">CTF Player</span><span class="cursor" aria-hidden="true"></span></div>
+    <p class="lead">Sinh viên năm 3 ngành An toàn thông tin tại USTH, nền tảng về mạng máy tính, Linux và bảo mật web. Đang tìm vị trí thực tập Pentest/Security để tham gia các đợt đánh giá lỗ hổng thực tế và phát triển thành Penetration Tester chuyên nghiệp.</p>
+    <div class="chips"><span class="chip">CTF</span><span class="chip">Web Pentest</span><span class="chip">OWASP Top 10</span><span class="chip">Vulnerability Research</span><span class="chip">LLM Security</span></div>
+
+    <div class="gap"></div>
+    <p class="prompt"><b>wr-26@portfolio</b>:~$ ls ./modules <span class="mono" style="color:var(--muted)"># bấm vào từng mục để xem chi tiết</span></p>
+    <div class="mods">
+      <button class="mod" data-open="awards"><span class="n">awards/</span><span class="c">6 mục</span><span class="s">Quán quân 0xHAK, Top 6 Human vs Machine 01, Top 4 ZeroDay-Heist</span></button>
+      <button class="mod" data-open="research"><span class="n">research/</span><span class="c">4 mục</span><span class="s">GHSA của WonderCMS và 3 lỗi Broken Access Control ở OpenSourcePOS đã được vá</span></button>
+      <button class="mod" data-open="experience"><span class="n">experience/</span><span class="c">4 mục</span><span class="s">Pentester Intern tại VNPT-Media, học vấn USTH, hoạt động câu lạc bộ</span></button>
+      <button class="mod" data-open="certs"><span class="n">certs/</span><span class="c">7 mục</span><span class="s">CLLMSE, CLLMSP, CNSF, IACR-VIASM, Human vs Machine 01 (cá nhân, đội, thư xác minh)</span></button>
+      <button class="mod" data-open="skills"><span class="n">skills/</span><span class="c">5 mục</span><span class="s">Burp Suite, Metasploit, SQLmap, Nuclei, Python, C/C++, Bash, Linux</span></button>
+      <button class="mod" data-open="contact"><span class="n">contact/</span><span class="c">3 mục</span><span class="s">GitHub, email, tải CV</span></button>
+    </div>
+
+    <div class="gap"></div>
+    <p class="prompt"><b>wr-26@portfolio</b>:~$ cat status.txt</p>
+    <div class="status"><b>status</b>:  Pentest/Security<br><b>location</b>: Hà Nội, Việt Nam<br><b>github</b>: <a href="https://github.com/WR-26">github.com/WR-26</a></div>
+  </div>
+</div>
+<footer>© <span id="y"></span> Nguyễn Hữu Dũng (WR-26). Mọi nội dung chỉ mang tính học tập và thực hành trong phạm vi được phép.</footer>
+</main>
+
+<dialog id="awards" aria-labelledby="t-awards"><div class="bar"><span class="t" id="t-awards">~/awards</span><button class="x" data-close aria-label="Đóng">×</button></div><div class="mbody">
+  <div class="row"><div class="when">07/12/2026</div><div><h3>Human vs Machine 01, bảng Cyborg</h3><p>Hạng 2 bảng Cyborg, hạng 6 chung cuộc trong 213 đội, giải hết 151 thử thách (full board), 30.900 điểm. Đội trưởng đội Newbie (handle WRVN26). Có thư xác minh từ ban tổ chức OpenPandora.</p></div></div>
+  <div class="row"><div class="when">24/08/2026</div><div><h3>Digital Dragons 2026 (DDC 2026)</h3><p>Top 72 cuộc thi an ninh mạng.</p></div></div>
+  <div class="row"><div class="when">06/06/2026</div><div><h3>ZeroDay-Heist-2026</h3><p>Top 4.</p></div></div>
+  <div class="row"><div class="when">22/10/2025</div><div><h3>0xHAK Pentest Competition</h3><p>Quán quân (hạng 1). Cuộc thi do sinh viên USTH tổ chức.</p></div></div>
+  <div class="row"><div class="when">18/10/2025</div><div><h3>Cybersecurity Student Contest Vietnam 2025</h3><p>Top 67 ASEAN, Top 3 USTH.</p></div></div>
+  <div class="row"><div class="when">2025 - nay</div><div><h3>PicoCTF</h3><p>Giải nhiều bài pentest và bài thực hành công khai, chủ yếu mảng Web Exploitation.</p></div></div>
+</div></dialog>
+
+<dialog id="research" aria-labelledby="t-research"><div class="bar"><span class="t" id="t-research">~/research</span><button class="x" data-close aria-label="Đóng">×</button></div><div class="mbody">
+  <div class="row"><div class="when">WonderCMS</div><div><h3><span class="tag">Moderate</span>Lỗi quản lý phiên (CWE-613)</h3><p>Phát hiện và báo cáo, được cấp GitHub Security Advisory và ghi nhận từ nhà phát triển.</p><p><a href="https://github.com/advisories/GHSA-j8wj-q3jc-xxjg">GHSA-j8wj-q3jc-xxjg</a></p></div></div>
+  <div class="row"><div class="when">OpenSourcePOS</div><div><h3><span class="tag hi">High</span>Broken Access Control</h3><p>Đã được maintainer xác minh và vá.</p><p><a href="https://github.com/opensourcepos/opensourcepos/pull/4798">PR #4798</a></p></div></div>
+  <div class="row"><div class="when">OpenSourcePOS</div><div><h3><span class="tag">Moderate</span>Broken Access Control, module Receivings</h3><p>Đã được maintainer xác minh và vá.</p><p><a href="https://github.com/opensourcepos/opensourcepos/pull/4803">PR #4803</a></p></div></div>
+  <div class="row"><div class="when">OpenSourcePOS</div><div><h3><span class="tag">Moderate</span>Broken Access Control, module Items</h3><p>Lỗi làm lộ số lượng và lịch sử tồn kho của các kho không được phép. Đã được maintainer xác minh và vá.</p><p><a href="https://github.com/opensourcepos/opensourcepos/pull/4802">PR #4802</a></p></div></div>
+  <div class="row"><div class="when">Lab</div><div><h3>Web Application Penetration Testing Labs (CTF)</h3><p>Thực hành khai thác lỗ hổng ứng dụng web trên các bài lab CTF.</p></div></div>
+</div></dialog>
+
+<dialog id="experience" aria-labelledby="t-experience"><div class="bar"><span class="t" id="t-experience">~/experience</span><button class="x" data-close aria-label="Đóng">×</button></div><div class="mbody">
+  <div class="row"><div class="when">03/2026 - 06/2026</div><div><h3>Pentester Intern, VNPT-Media Corporation</h3><p>Chi nhánh của Tập đoàn Bưu chính Viễn thông Việt Nam.</p><ul><li>Đánh giá bảo mật black-box và grey-box trên các ứng dụng web đang vận hành, theo thỏa thuận bảo mật (NDA).</li><li>Nghiên cứu, tái hiện và khai thác thủ công các lỗ hổng nghiêm trọng (RCE, SQL Injection, OWASP Top 10, CVE đã biết).</li><li>Thiết kế, xây dựng và khai thác các bài lab CTF có lỗ hổng phục vụ đào tạo nội bộ.</li></ul></div></div>
+  <div class="row"><div class="when">2024 - 2028</div><div><h3>An toàn thông tin, USTH</h3><p>University of Science and Technology of Hanoi. Môn học liên quan: Mạng máy tính, Hệ điều hành Linux, Lập trình C/Python, Cơ sở dữ liệu, Kiến trúc máy tính.</p></div></div>
+  <div class="row"><div class="when">08/2024 - 11/2025</div><div><h3>Research and Development, USTH Coders Club</h3><p>Thành viên nhóm nghiên cứu và phát triển của câu lạc bộ (tham gia từ 07/2023).</p></div></div>
+  <div class="row"><div class="when">2025 - 2026</div><div><h3>Đội trưởng, Vietnam Student Cybersecurity Contest</h3><p>Dẫn dắt đội thi an toàn thông tin sinh viên.</p></div></div>
+</div></dialog>
+
+<dialog id="skills" aria-labelledby="t-skills"><div class="bar"><span class="t" id="t-skills">~/skills</span><button class="x" data-close aria-label="Đóng">×</button></div><div class="mbody">
+  <dl class="skill">
+    <dt>vuln-assessment</dt><dd>Bảo mật ứng dụng web (OWASP Top 10), quét mạng và quét lỗ hổng</dd>
+    <dt>tools</dt><dd>Burp Suite, Metasploit, SQLmap, Nuclei</dd>
+    <dt>programming</dt><dd>Python, C/C++, Bash</dd>
+    <dt>platforms</dt><dd>Linux (Ubuntu, Kali, CentOS), Windows Server, Docker Desktop, VS Code</dd>
+    <dt>languages</dt><dd>Tiếng Anh kỹ thuật (đọc hiểu)</dd>
+  </dl>
+</div></dialog>
+
+<dialog id="certs" aria-labelledby="t-certs"><div class="bar"><span class="t" id="t-certs">~/certs <span style="opacity:.7">(bấm vào chứng chỉ để xem)</span></span><button class="x" data-close aria-label="Đóng">×</button></div><div class="mbody">
+  <div class="certs">
+    <button class="ct" data-img="certs/cllmse.png" data-pdf="certs/cllmse.pdf" data-title="Certified LLM Security Expert (CLLMSE)" data-meta="Red Team Leaders. Cấp ngày 22/11/2026." data-verify="https://courses.redteamleaders.com/exam-completion/0bad529bce66da18"><img src="certs/cllmse.png" alt="" loading="lazy"><b>CLLMSE</b><span>Red Team Leaders, 22/11/2026</span></button>
+    <button class="ct" data-img="certs/cllmsp.png" data-pdf="certs/cllmsp.pdf" data-title="Certified LLM Security Professional (CLLMSP)" data-meta="Red Team Leaders. Cấp ngày 23/11/2026." data-verify="https://courses.redteamleaders.com/exam-completion/782eb5a10e8a034e"><img src="certs/cllmsp.png" alt="" loading="lazy"><b>CLLMSP</b><span>Red Team Leaders, 23/11/2026</span></button>
+    <button class="ct" data-img="certs/cnsf.png" data-pdf="certs/cnsf.pdf" data-title="Certified Network Security Fundamentals (CNSF)" data-meta="Red Team Leaders. Cấp ngày 22/11/2026." data-verify="https://courses.redteamleaders.com/exam-completion/cd66215ca5d92e1b"><img src="certs/cnsf.png" alt="" loading="lazy"><b>CNSF</b><span>Red Team Leaders, 22/11/2026</span></button>
+    <button class="ct" data-img="certs/hvm01-personal.png" data-pdf="certs/hvm01-personal.pdf" data-title="Human vs Machine 01, bảng Cyborg" data-meta="OpenPandora, 5-6/12/2026. Hạng 6 chung cuộc, 30900 điểm. Mã xác minh: P-HVM01-181B893D." data-verify="https://tools.openpandora.tech/certificates.html"><img src="certs/hvm01-personal.png" alt="" loading="lazy"><b>Human vs Machine 01</b><span>OpenPandora, 12/2026</span></button>
+    <button class="ct" data-img="certs/hvm01-team.png" data-pdf="certs/hvm01-team.pdf" data-title="Human vs Machine 01, chứng nhận đội Newbie" data-meta="OpenPandora, 5-6/12/2026. Bảng Cyborg hạng 2, hạng 6 chung cuộc, 30900 điểm. Dòng Captain ghi handle WRVN26 theo quy định chung của ban tổ chức, đối chiếu qua thư xác minh. Mã: T-HVM01-4A197C29." data-verify="https://tools.openpandora.tech/certificates.html"><img src="certs/hvm01-team.png" alt="" loading="lazy"><b>Human vs Machine 01 (đội)</b><span>Team Newbie, Cyborg #2</span></button>
+    <button class="ct" data-img="certs/hvm01-letter.png" data-pdf="certs/hvm01-letter.pdf" data-title="Human vs Machine 01, thư xác minh của ban tổ chức" data-meta="OpenPandora, 07/12/2026. Xác nhận Nguyễn Hữu Dũng là người thi dưới handle WRVN26, đội trưởng đội Newbie: hạng 6 trong 213 đội, hạng 2 bảng Cyborg, 30900 điểm, giải hết 151 thử thách."><img src="certs/hvm01-letter.png" alt="" loading="lazy"><b>Thư xác minh HvM 01</b><span>OpenPandora, 07/12/2026</span></button>
+    <button class="ct" data-img="certs/iacr-viasm.png" data-pdf="certs/iacr-viasm.pdf" data-title="IACR-VIASM Summer School on Cryptography 2026" data-meta="VIASM, Hà Nội, 22-28/08/2026. Thư xác nhận tham dự."><img src="certs/iacr-viasm.png" alt="" loading="lazy"><b>IACR-VIASM Summer School</b><span>VIASM, 08/2026</span></button>
+  </div>
+</div></dialog>
+
+<dialog id="certview" aria-labelledby="t-cv"><div class="bar"><span class="t" id="t-cv">~/certs/view</span><button class="x" data-close aria-label="Đóng">×</button></div><div class="mbody view">
+  <img id="cv-img" src="" alt="">
+  <p class="meta"><b id="cv-title"></b><br><span id="cv-meta" style="opacity:.85"></span></p>
+  <div class="links"><a id="cv-pdf" href="#">Tải bản PDF</a><a id="cv-ver" href="#" target="_blank" rel="noopener">Xác minh trực tuyến</a></div>
+</div></dialog>
+
+<dialog id="contact" aria-labelledby="t-contact"><div class="bar"><span class="t" id="t-contact">~/contact</span><button class="x" data-close aria-label="Đóng">×</button></div><div class="mbody contact">
+  <a href="https://github.com/WR-26">github.com/WR-26</a>
+  <a href="mailto:nguyenhuudung30042006@gmail.com">nguyenhuudung30042006@gmail.com</a>
+  <a href="cv/Nguyen-Huu-Dung-CV.pdf">Tải CV (PDF)</a>
+</div></dialog>
+
+<script>
+(function(){
+  document.getElementById('y').textContent=new Date().getFullYear();
+  function openDlg(id){var d=document.getElementById(id);if(d&&!d.open){d.showModal();if(id!=='certview'){try{history.replaceState(null,'','#'+id)}catch(e){}}}}
+  document.querySelectorAll('[data-open]').forEach(function(b){b.addEventListener('click',function(){openDlg(b.dataset.open)})});
+  document.querySelectorAll('dialog').forEach(function(d){
+    d.addEventListener('click',function(e){if(e.target===d)d.close()});
+    d.addEventListener('close',function(){if(d.id!=='certview'){try{history.replaceState(null,'',location.pathname)}catch(e){}}});
+  });
+  document.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){b.closest('dialog').close()})});
+  document.querySelectorAll('.ct').forEach(function(b){b.addEventListener('click',function(){
+    var i=document.getElementById('cv-img');i.src=b.dataset.img;i.alt=b.dataset.title;
+    document.getElementById('cv-title').textContent=b.dataset.title;
+    document.getElementById('cv-meta').textContent=b.dataset.meta;
+    document.getElementById('cv-pdf').href=b.dataset.pdf;
+    var v=document.getElementById('cv-ver');v.style.display=b.dataset.verify?'':'none';if(b.dataset.verify)v.href=b.dataset.verify;
+    openDlg('certview');
+  })});
+  var h=location.hash.slice(1);if(h&&h!=='certview')openDlg(h);
+
+  var el=document.getElementById('typed');
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var roles=["CTF Player","Penetration Tester","Security Researcher"],i=0,j=roles[0].length,del=true;
+  function tick(){
+    if(del){j--;if(j<=0){del=false;i=(i+1)%roles.length;}}
+    else{j++;if(j>=roles[i].length){del=true;el.textContent=roles[i];return setTimeout(tick,2200);}}
+    el.textContent=roles[i].slice(0,j);setTimeout(tick,del?35:70);
+  }
+  setTimeout(tick,2600);
+})();
+</script>
+</body>
+</html>
